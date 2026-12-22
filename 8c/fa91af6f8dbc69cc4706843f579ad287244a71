@@ -1,0 +1,41 @@
+e2e/browser/first-use.spec.ts
+  s_142b4d269ec35e::t_021c3ab78767aa 57-58,76,93-159
+README.md
+  s_142b4d269ec35e::t_f96cb8e89c6b72 46,57-81
+examples/first-use/demo.js
+  s_142b4d269ec35e::t_0ff119520f4b1f 2,6-46,48-52,54-83,88,135,137,148-163,165-168,172-173,175,177-183,185,203-319
+  s_142b4d269ec35e::t_4a303441b483ab 47,53,164,169-171
+examples/first-use/style.css
+  s_142b4d269ec35e::t_2733a74233e88c 60,86-107,109-113
+examples/first-use/index.html
+  s_142b4d269ec35e::t_4a303441b483ab 28
+  s_142b4d269ec35e::t_2733a74233e88c 6,18-19,26-27,29-50,66,93
+examples/first-use/intent.test.mjs
+  s_142b4d269ec35e::t_3f6ff0ea6a4e7a 1-11,13-20,23-29,32-37
+  s_142b4d269ec35e::t_4a303441b483ab 12,21-22,30-31
+package.json
+  s_142b4d269ec35e::t_4a303441b483ab 96
+examples/first-use/intent.mjs
+  s_142b4d269ec35e::t_5a90d9a257d8af 1-11,15-20,23-59,63-71,74-81,83-99
+  s_142b4d269ec35e::t_4a303441b483ab 13,22,60-62,72-73
+  s_142b4d269ec35e::t_2733a74233e88c 12,14,21,82
+docs/work-items/first-use.md
+  s_142b4d269ec35e::t_fb1ff92050e73e 68-89
+  s_142b4d269ec35e::t_f96cb8e89c6b72 3,11-14,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8cfa91af6f8dbc69cc4706843f579ad287244a71",
+  "prompts": {},
+  "sessions": {
+    "s_142b4d269ec35e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0a3d6-eeb8-7660-970f-e1aed8da41c5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "PHICHAYUT KOTSUNO <PHICHAYUT.KOT@AXONSTECH.COM>"
+    }
+  }
+}
