@@ -1,7 +1,25 @@
 import { createAgentSurface } from "dual-surface-ui";
 import { planCommand } from "./intent.mjs";
+import { mountSignal } from "./signal.js";
+import snippet from "./checkout.js?raw";
 
 const byId = (id) => document.getElementById(id);
+const pulse = mountSignal(byId("signal"));
+const guide = byId("guide");
+byId("snippet").textContent = snippet;
+byId("sdk").addEventListener("click", () => {
+  byId("sdk-feedback").textContent = "";
+  guide.showModal();
+});
+byId("close").addEventListener("click", () => guide.close());
+byId("copy-sdk").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(snippet);
+    byId("sdk-feedback").textContent = "คัดลอกแล้ว";
+  } catch {
+    byId("sdk-feedback").textContent = "เลือกโค้ดด้านบนแล้วคัดลอกด้วยตนเอง";
+  }
+});
 const form = byId("approval");
 const controls = ["confirm-identity", "accept-terms"].map((id) =>
   form.querySelector('[data-agent-id="' + id + '"]'));
@@ -161,6 +179,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") decide(false);
 });
 form.addEventListener("change", () => {
+  pulse();
   const available = update();
   // A changed form invalidates the pending decision even if later restored.
   if (session.pending) {
@@ -238,6 +257,7 @@ async function run(plan, replay = false) {
     return;
   }
   state.stale = false;
+  pulse();
   setBusy(true);
   try {
     if (replay) {

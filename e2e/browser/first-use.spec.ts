@@ -1,9 +1,35 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { startDemo } from "../../examples/first-use/server.mjs";
 
 let demo: Awaited<ReturnType<typeof startDemo>>;
 test.beforeAll(async () => { demo = await startDemo(0); });
 test.afterAll(async () => { await demo?.close(); });
+
+test("SDK guide copies the standalone example and preserves the active surface", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => { document.body.dataset.copied = text; } },
+    });
+  });
+  await page.goto(demo.url);
+  await page.getByRole("checkbox", { name: "Terms accepted" }).check();
+  await page.getByRole("button", { name: "Use SDK" }).click();
+  const guide = page.getByRole("dialog");
+  await expect(guide).toBeVisible();
+  expect(await guide.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+  const source = await readFile(new URL("../../examples/first-use/checkout.js", import.meta.url), "utf8");
+  await guide.getByRole("button", { name: "Copy code" }).click();
+  await expect(page.locator("#sdk-feedback")).toHaveText("คัดลอกแล้ว");
+  expect((await page.locator("body").getAttribute("data-copied"))?.replaceAll("\r\n", "\n"))
+    .toBe(source.replaceAll("\r\n", "\n"));
+  await page.keyboard.press("Escape");
+  await expect(guide).toBeHidden();
+  await expect(page.locator("#revision")).toHaveText("1");
+  await expect(page.locator("#summary")).toHaveText("Ready for review");
+});
 
 test("keyboard and pointer updates agree with a fresh surface snapshot", async ({ page }) => {
   await page.goto(demo.url);

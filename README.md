@@ -56,6 +56,20 @@ service or native host is needed.
 
 Type a command and press Enter. The example buttons fill the input.
 
+To try the SDK in a different app, open **Use SDK** in the top bar. It
+shows how to install a local tarball and copy a read-only example. Add
+the following form to a page in your web project and run the copied
+module from your bundler after the form has mounted. Toggle the checkbox
+and look for the revision and checked state in the browser console.
+
+```html
+<form id="checkout">
+  <label><input type="checkbox" data-agent-id="terms"> Accept terms</label>
+</form>
+```
+
+### Commands for the sample document
+
 | Try in Thai | Or in English | What happens |
 | --- | --- | --- |
 | ยังขาดอะไรบ้าง | What is missing | Reads the current form and identifies the missing terms check. |

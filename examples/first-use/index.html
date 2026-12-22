@@ -3,41 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a10">
   <title>Agent Playground · Dual Surface UI</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/demo.js"></script>
 </head>
 <body>
   <header>
-    <div class="brand"><span class="mark" aria-hidden="true"></span>Dual Surface UI</div>
-    <span class="local">Local demo</span>
+    <div class="nav">
+      <div class="brand">
+        <svg viewBox="0 0 40 32" aria-hidden="true">
+          <path d="M1 20C10 20 12 3 21 3S28 20 39 20M1 26C12 26 14 9 21 9S29 26 39 26M1 14C9 14 11 29 20 29S29 6 39 6"/>
+        </svg>
+        Dual Surface <span>UI</span>
+      </div>
+      <div class="nav-actions">
+        <span class="local"><i></i>Local demo</span>
+        <button id="sdk" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+          Use SDK
+        </button>
+      </div>
+    </div>
   </header>
   <main>
     <div class="intro">
+      <canvas id="signal" aria-hidden="true"></canvas>
       <div>
-        <h1>Agent Playground</h1>
-        <p lang="th">ลองสั่งผู้ช่วยเป็นภาษาไทยหรืออังกฤษ แล้วดูทั้งสองฝั่งเปลี่ยนไปพร้อมกัน</p>
+        <h1>Agent <span>Playground</span></h1>
+        <p lang="th">สั่งงานด้วยภาษาไทยหรืออังกฤษ แล้วดูสิ่งที่ผู้ใช้และ AI เห็นพร้อมกัน</p>
       </div>
-      <button id="reset" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
-        Reset demo
-      </button>
     </div>
     <div class="console" lang="th">
       <div class="prompt">
+        <svg class="spark" viewBox="0 0 28 28" aria-hidden="true"><path d="M12 4Q13.5 14 23 15Q13.5 16 12 26Q10.5 16 1 15Q10.5 14 12 4ZM22 1v8m-4-4h8"/></svg>
         <input id="command" type="text" aria-label="คำสั่งผู้ช่วย" maxlength="181" autocomplete="off"
-          placeholder="ลองพิมพ์ ติ๊กให้ครบแล้วอนุมัติ" aria-describedby="scope">
+          placeholder="ลองพิมพ์ “ติ๊กให้ครบแล้วอนุมัติ”" aria-describedby="scope">
         <button id="run" type="button" class="primary">สั่งงาน
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
       </div>
-      <div id="suggestions">
-        <button type="button">ยังขาดอะไรบ้าง</button>
-        <button type="button">ติ๊กให้ครบแล้วอนุมัติ</button>
-        <button type="button">เอาติ๊กเงื่อนไขออก</button>
+      <div class="shortcuts">
+        <div id="suggestions">
+          <button type="button">ยังขาดอะไรบ้าง</button>
+          <button type="button">ติ๊กให้ครบแล้วอนุมัติ</button>
+          <button type="button">เอาติ๊กเงื่อนไขออก</button>
+        </div>
+        <button id="reset" type="button" lang="en">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          Reset demo
+        </button>
       </div>
-      <p id="scope">โมเดลจำแนกคำสั่งในเครื่อง · เอกสารจำลองเท่านั้น · ต้องกดยืนยันก่อนอนุมัติ</p>
-      <div id="result" role="status">เลือกตัวอย่างหรือพิมพ์คำสั่ง แล้วกด Enter</div>
+      <div id="result" role="status"></div>
       <ol id="steps" aria-label="ขั้นตอนล่าสุด"></ol>
       <div id="decision" hidden>
         <strong>อนุมัติเอกสารจำลอง DOC-1042 ใช่ไหม?</strong>
@@ -57,23 +74,27 @@
         <div class="paper">
           <div class="file">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zm0 0v6h5M8 12h8M8 16h5"/></svg>
-            <div><span class="number">DOC-1042</span><h3>Supplier agreement</h3></div>
+            <div><h3>Supplier agreement</h3><span class="number">DOC-1042</span></div>
+            <strong id="summary" role="status">Reading form…</strong>
           </div>
           <div class="progress">Required checks <span id="count"></span></div>
           <form id="approval">
             <label><input type="checkbox" data-agent-id="confirm-identity" checked required>Identity confirmed</label>
             <label><input type="checkbox" data-agent-id="accept-terms" required>Terms accepted</label>
-            <button id="approve" type="button">Request approval</button>
+            <button id="approve" type="button">Request approval<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           </form>
           <div class="guidance" role="status">
-            <strong id="summary">Reading form…</strong>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg>
             <span id="hint"></span>
           </div>
         </div>
       </section>
+      <div class="bridge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>
+      </div>
       <section class="agent" aria-labelledby="agent">
         <div class="bar">
-          <h2 id="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Agent view</h2>
+          <h2 id="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 6V2M9 12v2m6-2v2M1 11v4m22-4v4"/></svg>Agent view</h2>
           <span class="tag">Read only</span>
         </div>
         <div class="inspector">
@@ -90,7 +111,30 @@
         </div>
       </section>
     </div>
-    <footer>Local classifier · No remote model or real submission. The inspector shows selected fields only.</footer>
+    <footer id="scope" lang="th">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zm-4 9 3 3 5-5"/></svg>
+      จำแนกคำสั่งในเครื่อง · ใช้เอกสารจำลองเท่านั้น · ต้องยืนยันก่อนอนุมัติ
+    </footer>
   </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="bar">
+      <h2 id="guide-title">Use the SDK</h2>
+      <button id="close" type="button" aria-label="Close SDK guide">×</button>
+    </div>
+    <div class="guide-body" lang="th">
+      <p>อ่านสถานะช่องที่เลือกบนเว็บของคุณด้วย <code>dual-surface-ui</code> โดยให้แอปกำหนดขอบเขตข้อมูลและปฏิเสธคำสั่งแก้ไข</p>
+      <ol>
+        <li>จากโฟลเดอร์ repo รัน <code>npm run build</code> และ <code>npm pack</code></li>
+        <li>ในโปรเจกต์เว็บของคุณ รัน <code>npm install</code> ตามด้วย path ของไฟล์ <code>.tgz</code> ที่ได้</li>
+        <li>ใส่ <code>data-agent-id="terms"</code> ที่ checkbox ในฟอร์ม <code>id="checkout"</code> แล้วใช้โค้ดนี้หลังฟอร์มแสดงผล</li>
+      </ol>
+      <code id="snippet"></code>
+      <div class="choices">
+        <button id="copy-sdk" class="primary" type="button" lang="en">Copy code</button>
+        <span id="sdk-feedback" role="status"></span>
+      </div>
+      <p>ตัวอย่างนี้อ่านค่าในเบราว์เซอร์เท่านั้น ส่วนช่องพิมพ์คำสั่งและขั้นตอนอนุมัติเป็นตัวอย่างเฉพาะ Playground</p>
+    </div>
+  </dialog>
 </body>
 </html>
