@@ -57,7 +57,7 @@ h2 svg { color: var(--blue) }
 h3 { font-size: 21px; letter-spacing: -.03em }
 .progress { font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 11px }
 label { border: 1px solid var(--edge); padding: 16px; border-radius: 10px; margin-bottom: 12px; cursor: pointer; font-weight: 500 }
-input { width: 20px; height: 20px; margin: 0 3px 0 0; accent-color: var(--blue); cursor: pointer }
+label input { width: 20px; height: 20px; margin: 0 3px 0 0; accent-color: var(--blue); cursor: pointer }
 label:has(:checked) { border-color: #b2aff5; background: #f6f5ff }
 .guidance { margin-top: 24px; background: #fff6e3; color: #7f4c02; padding: 15px 18px; border-radius: 11px; overflow-wrap: anywhere }
 .guidance.complete { color: #006452; background: #e4f9f1 }
@@ -83,7 +83,34 @@ pre { white-space: pre-wrap; max-height: 280px; overflow: auto; color: #d6e2fb }
 .tools button:hover { background: #354362 }
 #feedback { font-size: 13px; color: #a6f0dc }
 footer { padding-top: 22px; font-size: 14px; text-align: center }
+[hidden] { display: none !important }
+.console { background: white; border: 1px solid var(--edge); border-radius: 18px; padding: 20px 24px; margin-bottom: 22px }
+.prompt, #suggestions, .choices, #steps, #decision { display: flex; align-items: center; gap: 10px }
+#command {
+  min-width: 0; flex: 1; padding: 11px 14px; font: inherit; color: inherit;
+  border-radius: 9px; border: 1px solid #adb8d0; background: #fafbff;
+}
+.primary { background: var(--blue); color: white; border-color: var(--blue); padding-block: 12px }
+.primary:hover { background: #38319f }
+button:disabled { cursor: default; opacity: .6 }
+#suggestions, #decision, #steps, .choices { flex-wrap: wrap }
+#suggestions { margin-top: 12px; gap: 7px }
+#suggestions button { color: var(--blue); background: #f3f2ff; border-color: transparent; padding: 5px 11px; font-weight: 500 }
+#suggestions button:hover { border-color: var(--blue) }
+#scope { font-size: 13px }
+#result { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 12px; font-weight: 600 }
+#steps { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px }
+#steps li { margin-top: 6px }
+#steps li + li::before { content: "→"; margin-right: 10px; color: var(--blue) }
+#decision { margin-top: 14px; padding: 14px; background: #f5f4ff; border-radius: 10px; justify-content: space-between }
+#replay { margin-top: 12px }
+#approve { justify-content: center; width: 100%; color: var(--blue) }
 @media (max-width: 800px) {
+  .console { padding: 15px }
+  #command { padding-inline: 9px }
+  #run { padding-inline: 12px }
+  #run svg { display: none }
+  #command::placeholder { font-size: 13px }
   .views { grid-template-columns: minmax(0, 1fr); gap: 16px }
   .paper, .inspector, .bar { padding: 17px }
   .brand { font-size: 17px }

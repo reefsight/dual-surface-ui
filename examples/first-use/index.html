@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dual Surface UI · Live demo</title>
+  <title>Agent Playground · Dual Surface UI</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/demo.js"></script>
 </head>
@@ -15,13 +15,38 @@
   <main>
     <div class="intro">
       <div>
-        <h1>One form, two views.</h1>
-        <p>Toggle a checkbox and watch the agent snapshot change.</p>
+        <h1>Agent Playground</h1>
+        <p lang="th">ลองสั่งผู้ช่วยเป็นภาษาไทยหรืออังกฤษ แล้วดูทั้งสองฝั่งเปลี่ยนไปพร้อมกัน</p>
       </div>
       <button id="reset" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
         Reset demo
       </button>
+    </div>
+    <div class="console" lang="th">
+      <div class="prompt">
+        <input id="command" type="text" aria-label="คำสั่งผู้ช่วย" maxlength="181" autocomplete="off"
+          placeholder="ลองพิมพ์ ติ๊กให้ครบแล้วอนุมัติ" aria-describedby="scope">
+        <button id="run" type="button" class="primary">สั่งงาน
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div id="suggestions">
+        <button type="button">ยังขาดอะไรบ้าง</button>
+        <button type="button">ติ๊กให้ครบแล้วอนุมัติ</button>
+        <button type="button">เอาติ๊กเงื่อนไขออก</button>
+      </div>
+      <p id="scope">โมเดลจำแนกคำสั่งในเครื่อง · เอกสารจำลองเท่านั้น · ต้องกดยืนยันก่อนอนุมัติ</p>
+      <div id="result" role="status">เลือกตัวอย่างหรือพิมพ์คำสั่ง แล้วกด Enter</div>
+      <ol id="steps" aria-label="ขั้นตอนล่าสุด"></ol>
+      <div id="decision" hidden>
+        <strong>อนุมัติเอกสารจำลอง DOC-1042 ใช่ไหม?</strong>
+        <div class="choices">
+          <button id="cancel" type="button">ยกเลิก</button>
+          <button id="confirm" type="button" class="primary">ยืนยันการอนุมัติ</button>
+        </div>
+      </div>
+      <button id="replay" type="button" hidden>ลองส่งคำขอเดิมซ้ำ</button>
     </div>
     <div class="views">
       <section aria-labelledby="human">
@@ -38,6 +63,7 @@
           <form id="approval">
             <label><input type="checkbox" data-agent-id="confirm-identity" checked required>Identity confirmed</label>
             <label><input type="checkbox" data-agent-id="accept-terms" required>Terms accepted</label>
+            <button id="approve" type="button">Request approval</button>
           </form>
           <div class="guidance" role="status">
             <strong id="summary">Reading form…</strong>
@@ -64,7 +90,7 @@
         </div>
       </section>
     </div>
-    <footer>Local sample data · Only selected snapshot fields are shown. No AI service is connected and no document is submitted.</footer>
+    <footer>Local classifier · No remote model or real submission. The inspector shows selected fields only.</footer>
   </main>
 </body>
 </html>

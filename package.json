@@ -93,7 +93,7 @@
     "native:session-fixtures:generate": "node scripts/generate-native-protocol-session-fixtures.mjs",
     "native:session-fixtures:check": "node scripts/verify-native-protocol-session-fixtures.mjs",
     "demo": "node examples/first-use/server.mjs",
-    "test:demo": "playwright test --config playwright.demo.config.ts",
+    "test:demo": "node --test examples/first-use/intent.test.mjs && playwright test --config playwright.demo.config.ts",
     "example:checkout": "npm run build && node examples/checkout/run.mjs",
     "example:document-approval": "npm run build && node examples/document-approval/run.mjs",
     "example:legacy-form": "npm run build && node examples/legacy-form/run.mjs",

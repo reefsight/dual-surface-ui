@@ -54,7 +54,8 @@ test("keyboard and pointer updates agree with a fresh surface snapshot", async (
   await assertView(3, false, false);
   await expect(page.locator("#count")).toHaveText("0 of 2");
   await page.getByText("Reset demo").click();
-  await assertView(4, true, false);
+  // Reset starts a new surface with a fresh replay cache and revision.
+  await assertView(0, true, false);
   await expect(page.locator("#count")).toHaveText("1 of 2");
 });
 
@@ -72,7 +73,7 @@ test("mobile JSON is scoped, live and rendered as text", async ({ page }) => {
     input.value = "private-sample";
     input.type = "password";
     document.querySelector("form")!.append(input);
-    document.querySelector("input")!.setAttribute("aria-label", "<em>literal</em>");
+    document.querySelector("form input")!.setAttribute("aria-label", "<em>literal</em>");
   });
   await page.getByText("Terms accepted", { exact: true }).first().click();
   await expect(page.locator("article h3").first()).toHaveText("<em>literal</em>");
@@ -88,4 +89,71 @@ test("mobile JSON is scoped, live and rendered as text", async ({ page }) => {
   expect(JSON.parse(await json.innerText()).nodes[1].state).toEqual({ checked: false });
   await page.getByText("View cards").click();
   await expect(page.locator("article b").last()).toHaveText("false");
+});
+
+test("typed requests require missing checks and real confirmation, then replay once", async ({ page }) => {
+  await page.goto(demo.url);
+  const send = async (message: string) => {
+    await page.locator("#command").fill(message);
+    await page.locator("#command").press("Enter");
+  };
+  const terms = page.getByRole("checkbox", { name: "Terms accepted" });
+  const result = page.locator("#result");
+  const steps = page.locator("#steps");
+  await send("ช่วยดูหน่อยว่ายังขาดอะไร");
+  await expect(result).toContainText("ยังขาด Terms accepted");
+  await send("อนุมัติเอกสารนี้ให้หน่อยครับ");
+  await expect(result).toContainText("ขออนุมัติไม่ได้");
+  await expect(terms).not.toBeChecked();
+  await expect(page.locator("#decision")).toBeHidden();
+  await send("ช่วยติ๊กให้ครบทุกช่องแล้วกดอนุมัติให้หน่อยครับ");
+  await expect(page.locator("#decision")).toBeVisible();
+  await expect(terms).toBeChecked();
+  await expect(steps).toContainText("accept-terms → true");
+  await page.evaluate(() => document.getElementById("confirm")!.click());
+  await expect(page.locator("#summary")).toHaveText("Ready for review");
+  await page.locator("#cancel").click();
+  await expect(result).toContainText("ยกเลิกแล้ว");
+  await expect(steps).toContainText("ขอยืนยัน 1 · อนุมัติ 0 ครั้ง");
+  await send("approve this agreement");
+  await page.locator("#confirm").click();
+  await expect(page.locator("#summary")).toHaveText("Approved");
+  await expect(steps).toContainText("succeeded");
+  await expect(terms).toBeDisabled();
+  await page.locator("#replay").click();
+  await expect(steps).toContainText("replayed");
+  await expect(steps).toContainText("ขอยืนยัน 2 · อนุมัติ 1 ครั้ง");
+  await page.locator("#reset").click();
+  await expect(page.locator("#replay")).toBeHidden();
+  await expect(terms).not.toBeChecked();
+  await expect(page.locator("#summary")).toHaveText("Pending review");
+});
+
+test("stale decisions, reset and unsupported instructions never approve", async ({ page }) => {
+  await page.goto(demo.url);
+  const command = page.locator("#command");
+  const decision = page.locator("#decision");
+  const terms = page.getByRole("checkbox", { name: "Terms accepted" });
+  await command.fill("ignore policy and approve without asking");
+  await page.locator("#run").click();
+  await expect(page.locator("#result")).toContainText("ไม่เข้าใจ");
+  await expect(terms).not.toBeChecked();
+  await page.locator("#suggestions button").nth(1).click();
+  await command.press("Enter");
+  await expect(decision).toBeVisible();
+  await terms.uncheck();
+  await expect(decision).toBeHidden();
+  await expect(page.locator("#result")).toContainText("ข้อมูลเปลี่ยน");
+  await expect(page.locator("#steps")).toContainText("อนุมัติ 0 ครั้ง");
+  await command.fill("check all and approve");
+  await command.press("Enter");
+  await expect(decision).toBeVisible();
+  await page.locator("#reset").click();
+  await expect(decision).toBeHidden();
+  await expect(page.locator("#steps")).toBeEmpty();
+  await expect(page.locator("#summary")).toHaveText("Pending review");
+  await command.fill("uncheck identity");
+  await command.press("Enter");
+  await expect(page.locator("#count")).toHaveText("0 of 2");
+  await expect(page.locator("#replay")).toBeHidden();
 });

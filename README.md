@@ -43,7 +43,7 @@ Node.js 24 and npm. From the repository root, install dependencies once.
 npm ci
 ```
 
-### See the same form from both sides
+### Type a command in Agent Playground
 
 ```sh
 npm run demo
@@ -54,16 +54,31 @@ Open the **URL printed in the terminal**. The server uses
 It bundles the SDK in memory from source. No prior build, API key, AI
 service or native host is needed.
 
-1. Find **Terms accepted** in the form and `accept-terms` in the agent view.
-2. Check it with a click or Space. The snapshot shows `state.checked`
-   changing from `false` to `true` and advances the revision.
-3. Clear it again. **Pending review** returns. Choose **View JSON** or
-   **Copy JSON** to inspect the selected fields, or **Reset demo** to
-   restore the starting values.
+Type a command and press Enter. The example buttons fill the input.
 
-The form displays application guidance. The agent view reads a limited
-projection of the SDK snapshot. It has no approval action. Press **Ctrl+C**
-in the terminal to stop the server.
+| Try in Thai | Or in English | What happens |
+| --- | --- | --- |
+| ยังขาดอะไรบ้าง | What is missing | Reads the current form and identifies the missing terms check. |
+| ช่วยอนุมัติเอกสารนี้ให้หน่อย | Approve the document | Blocks while a check is missing. No boxes are filled implicitly. |
+| ติ๊กให้ครบแล้วอนุมัติ | Check all and approve | Checks missing boxes and asks you to confirm the sample approval. |
+| เอาติ๊กเงื่อนไขออก | Uncheck terms | Clears the terms checkbox while the document is pending. |
+
+Choose **ยกเลิก** or press Escape to cancel. Choose **ยืนยันการอนุมัติ** to
+approve DOC-1042 locally. The replay button repeats the same keyed request
+without approving twice. **Reset demo** starts a new session.
+
+The local classifier compares character pairs and triples against a small
+set of Thai and English examples. It supports status, check, clear and
+approval requests within this form only. It cannot answer general
+questions or browse other sites. No prompt is sent to a provider.
+The app checks the proposed action and target, then uses the SDK's
+`performSafe()` with a synthetic reviewer. The checks simulate a workflow
+and confer no identity or legal consent. No real document is signed.
+
+Watch the revision and `state.checked` change on the right. **View JSON**
+and **Copy JSON** expose only selected checkbox fields and the revision.
+Run `npm run test:demo` with Playwright browsers installed to exercise the
+workflow. Press **Ctrl+C** in the server terminal to stop the demo.
 
 ### Run a scripted approval
 

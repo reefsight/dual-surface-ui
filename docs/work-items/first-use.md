@@ -1,6 +1,6 @@
 # Getting started with Dual Surface UI
 
-U1 and U2 are available from a source checkout. U3 through U5 remain
+U1 through U3 are available from a source checkout. U4 and U5 remain
 planned. The [roadmap](../04-roadmap.md) still governs delivery.
 
 ## See the live agent view
@@ -8,8 +8,10 @@ planned. The [roadmap](../04-roadmap.md) still governs delivery.
 After `npm ci`, run `npm run demo` and open the printed loopback URL.
 Toggle **Terms accepted** and compare the revision and checked state in
 the agent view. **View JSON** and **Copy JSON** use the same selected
-fields. **Reset demo** restores the initial checks. The interactive page
-only observes this sample form. Press Ctrl+C to stop the local server.
+fields. Type **ติ๊กให้ครบแล้วอนุมัติ** or **Check all and approve** and press
+Enter. The playground changes missing sample checks through the SDK and
+pauses for a human decision. **Reset demo** starts a new session and
+restores the initial checks. Press Ctrl+C to stop the local server.
 
 ## Try the existing example today
 
@@ -59,9 +61,31 @@ example and its tests as a reproducible reference throughout.
 | --- | --- | --- |
 | U1 | Find a working local command before the long checkout example. The README distinguishes source checkout from a future registry install, lists prerequisites and expected results, and explains the simulated confirmation. | `README.md`, `examples/document-approval/`. In a fresh checkout run both commands above. Check all four output fields and inspect the packed README outside the repo. |
 | U2 | Run `npm run demo` once to get a loopback URL. Show the form and a read-only agent view side by side, stacked on narrow screens. Both use one live surface. Show the current revision, control ID, accessible name and checked state. A keyboard toggle updates both views without reload. | `package.json`, `examples/first-use/`, `e2e/browser/`. Reuse the approval scenario and public SDK. Compare displayed fields to a fresh snapshot after each toggle. Test keyboard navigation, mobile width, missing build, busy port and clean shutdown. |
-| U3 | Let the visitor step through a scripted request. Show the missing checkbox, refusal, cancellation or verified outcome in plain language. The visitor must explicitly confirm each eligible approval in the demo. Reset starts a new synthetic session. | `examples/first-use/`, `e2e/browser/`. Run the matrix below across the configured browsers. Verify actual state, confirmation count, audit outcome and application execution count. |
+| U3 | Let the visitor type a request. Show the missing checkbox, refusal, cancellation or verified outcome in plain language. The visitor must explicitly confirm each eligible approval in the demo. Reset starts a new synthetic session. | `examples/first-use/`, `e2e/browser/`. Run the matrix below across the configured browsers. Verify actual state, confirmation count, audit outcome and application execution count. |
 | U4 | Copy a small read-only example into an existing page. Start with a scoped root, `createAgentSurface` and `snapshot()`. Explain how to opt into a single registered action through `performSafe()` separately. Link to React, Vue, Angular and the existing MCP and WebMCP integrations only after the first snapshot. | `README.md`, `examples/first-use/`, consumer tests. Build a clean consumer from a local tarball with no repo-relative imports. Check the example compiles, the two states differ, and no action runs on load. |
 | U5 | Understand whether desktop support is available without installing a compiler. Show web and native readiness separately. If the host is absent, incompatible or denied, show a specific recovery step and keep the web example usable. | Future native host and installation guides under P4.5–P4.7. Test absent host, incompatible protocol, denied permission and successful capture on each qualified platform. No automatic download or permission change. |
+
+### U3 design for typed commands
+
+The requested interactive version replaces the scripted prompt picker with
+a local intent classifier. Fit a small character n-gram nearest-neighbour
+model on bilingual examples in `examples/first-use/`. Only the typed
+command enters the classifier. Low similarity, conflicting instructions
+and unrecognized writes must leave the sample unchanged. Limit changes
+to explicit checkbox commands and a request for review of DOC-1042.
+An approval request alone never supplies missing consent. These are sample
+controls only, never identity verification or actual legal consent.
+
+Use the existing SDK and fixed action bindings. Read the current revision,
+apply only needed toggles via `performSafe`, verify the state, and require
+an explicit human decision on every fresh eligible approval. Keep the
+confirmation outside the observed form. Show cancellation, a stale request,
+or verified success and a safe audit summary. Allow a replay of the exact
+successful request to demonstrate one execution. Reset invalidates pending
+work and replay access. No new public API, remote inference, prompt storage
+or provider keys. Test held-out commands, negative commands, and the
+interaction matrix in the standalone demo suite. Revert the playground
+change to recover U2 without changing the independent scripted fixture.
 
 ### U2 and U3 interaction checks
 
