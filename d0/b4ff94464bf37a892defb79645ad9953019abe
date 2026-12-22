@@ -1,0 +1,21 @@
+docs/work-items/first-use.md
+  s_142b4d269ec35e::t_2c3beecb3420af 1-92
+docs/README.md
+  s_142b4d269ec35e::t_2c3beecb3420af 23-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d0b4ff94464bf37a892defb79645ad9953019abe",
+  "prompts": {},
+  "sessions": {
+    "s_142b4d269ec35e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0a3d6-eeb8-7660-970f-e1aed8da41c5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "PHICHAYUT KOTSUNO <PHICHAYUT.KOT@AXONSTECH.COM>"
+    }
+  }
+}
