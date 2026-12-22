@@ -43,6 +43,28 @@ Node.js 24 and npm. From the repository root, install dependencies once.
 npm ci
 ```
 
+### See the same form from both sides
+
+```sh
+npm run demo
+```
+
+Open the **URL printed in the terminal**. The server uses
+`http://127.0.0.1:4173/` when available and picks a free port otherwise.
+It bundles the SDK in memory from source. No prior build, API key, AI
+service or native host is needed.
+
+1. Find **Terms accepted** in the form and `accept-terms` in the agent view.
+2. Check it with a click or Space. The snapshot shows `state.checked`
+   changing from `false` to `true` and advances the revision.
+3. Clear it again. **Pending review** returns. Choose **View JSON** or
+   **Copy JSON** to inspect the selected fields, or **Reset demo** to
+   restore the starting values.
+
+The form displays application guidance. The agent view reads a limited
+projection of the SDK snapshot. It has no approval action. Press **Ctrl+C**
+in the terminal to stop the server.
+
 ### Run a scripted approval
 
 ```sh

@@ -1,8 +1,15 @@
 # Getting started with Dual Surface UI
 
-Proposed usability work during Phase 4. The existing example below works
-from a source checkout. The interactive demo and onboarding steps are
+U1 and U2 are available from a source checkout. U3 through U5 remain
 planned. The [roadmap](../04-roadmap.md) still governs delivery.
+
+## See the live agent view
+
+After `npm ci`, run `npm run demo` and open the printed loopback URL.
+Toggle **Terms accepted** and compare the revision and checked state in
+the agent view. **View JSON** and **Copy JSON** use the same selected
+fields. **Reset demo** restores the initial checks. The interactive page
+only observes this sample form. Press Ctrl+C to stop the local server.
 
 ## Try the existing example today
 
@@ -51,7 +58,7 @@ example and its tests as a reproducible reference throughout.
 | ID | User outcome and acceptance criteria | Proposed paths and verification |
 | --- | --- | --- |
 | U1 | Find a working local command before the long checkout example. The README distinguishes source checkout from a future registry install, lists prerequisites and expected results, and explains the simulated confirmation. | `README.md`, `examples/document-approval/`. In a fresh checkout run both commands above. Check all four output fields and inspect the packed README outside the repo. |
-| U2 | Run the proposed `npm run demo` once to get a loopback URL. Show the form and a read-only agent view side by side, stacked on narrow screens. Both use one live surface. Show the current revision, control ID, accessible name and checked state. A keyboard toggle updates both views without reload. | `package.json`, `examples/first-use/`, `e2e/browser/`. Reuse the approval scenario and public SDK. Compare displayed fields to a fresh snapshot after each toggle. Test keyboard navigation, mobile width, missing build, busy port and clean shutdown. |
+| U2 | Run `npm run demo` once to get a loopback URL. Show the form and a read-only agent view side by side, stacked on narrow screens. Both use one live surface. Show the current revision, control ID, accessible name and checked state. A keyboard toggle updates both views without reload. | `package.json`, `examples/first-use/`, `e2e/browser/`. Reuse the approval scenario and public SDK. Compare displayed fields to a fresh snapshot after each toggle. Test keyboard navigation, mobile width, missing build, busy port and clean shutdown. |
 | U3 | Let the visitor step through a scripted request. Show the missing checkbox, refusal, cancellation or verified outcome in plain language. The visitor must explicitly confirm each eligible approval in the demo. Reset starts a new synthetic session. | `examples/first-use/`, `e2e/browser/`. Run the matrix below across the configured browsers. Verify actual state, confirmation count, audit outcome and application execution count. |
 | U4 | Copy a small read-only example into an existing page. Start with a scoped root, `createAgentSurface` and `snapshot()`. Explain how to opt into a single registered action through `performSafe()` separately. Link to React, Vue, Angular and the existing MCP and WebMCP integrations only after the first snapshot. | `README.md`, `examples/first-use/`, consumer tests. Build a clean consumer from a local tarball with no repo-relative imports. Check the example compiles, the two states differ, and no action runs on load. |
 | U5 | Understand whether desktop support is available without installing a compiler. Show web and native readiness separately. If the host is absent, incompatible or denied, show a specific recovery step and keep the web example usable. | Future native host and installation guides under P4.5–P4.7. Test absent host, incompatible protocol, denied permission and successful capture on each qualified platform. No automatic download or permission change. |

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dual Surface UI · Live demo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/demo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Dual Surface UI</div>
+    <span class="local">Local demo</span>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>One form, two views.</h1>
+        <p>Toggle a checkbox and watch the agent snapshot change.</p>
+      </div>
+      <button id="reset" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+        Reset demo
+      </button>
+    </div>
+    <div class="views">
+      <section aria-labelledby="human">
+        <div class="bar">
+          <h2 id="human"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Human view</h2>
+          <span class="tag">Interactive</span>
+        </div>
+        <div class="paper">
+          <div class="file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zm0 0v6h5M8 12h8M8 16h5"/></svg>
+            <div><span class="number">DOC-1042</span><h3>Supplier agreement</h3></div>
+          </div>
+          <div class="progress">Required checks <span id="count"></span></div>
+          <form id="approval">
+            <label><input type="checkbox" data-agent-id="confirm-identity" checked required>Identity confirmed</label>
+            <label><input type="checkbox" data-agent-id="accept-terms" required>Terms accepted</label>
+          </form>
+          <div class="guidance" role="status">
+            <strong id="summary">Reading form…</strong>
+            <span id="hint"></span>
+          </div>
+        </div>
+      </section>
+      <section class="agent" aria-labelledby="agent">
+        <div class="bar">
+          <h2 id="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Agent view</h2>
+          <span class="tag">Read only</span>
+        </div>
+        <div class="inspector">
+          <div class="meta">
+            <code>surface.snapshot()</code>
+            <span>Revision <b id="revision">–</b></span>
+          </div>
+          <div id="nodes"></div>
+          <div class="tools">
+            <button id="mode" type="button" aria-pressed="false">View JSON</button>
+            <button id="copy" type="button">Copy JSON</button>
+            <span id="feedback" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>Local sample data · Only selected snapshot fields are shown. No AI service is connected and no document is submitted.</footer>
+  </main>
+</body>
+</html>
