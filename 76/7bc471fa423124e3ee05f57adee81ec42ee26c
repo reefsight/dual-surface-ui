@@ -1,0 +1,32 @@
+examples/first-use/demo.js
+  s_142b4d269ec35e::t_6c45ac88c5e169 3-4,7-22,182,260
+examples/first-use/style.css
+  s_142b4d269ec35e::t_e7352d66329dc9 3-12,16-25,28-89,91-92,94-169,171-177,179-207
+examples/first-use/index.html
+  s_142b4d269ec35e::t_6b6caa78457f5f 6,13-27,31,33-34,39,41,46-55,57,77-78,84,87,92-94,97,114-117,119-138
+e2e/browser/first-use.spec.ts
+  s_142b4d269ec35e::t_71522a426e329c 2,9-32
+  s_142b4d269ec35e::t_c71d9cdb5c31b6 33
+README.md
+  s_142b4d269ec35e::t_71522a426e329c 59-72
+examples/first-use/signal.js
+  s_142b4d269ec35e::t_6c45ac88c5e169 1-90
+examples/first-use/checkout.js
+  s_142b4d269ec35e::t_6c45ac88c5e169 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "767bc471fa423124e3ee05f57adee81ec42ee26c",
+  "prompts": {},
+  "sessions": {
+    "s_142b4d269ec35e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0a3d6-eeb8-7660-970f-e1aed8da41c5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "PHICHAYUT KOTSUNO <PHICHAYUT.KOT@AXONSTECH.COM>"
+    }
+  }
+}
