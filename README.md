@@ -34,16 +34,50 @@ The human interface and agent interface share the same DOM and application
 state, avoiding a second hidden page that can drift away from what the user
 sees.
 
-## Install
+## Try it locally
+
+Use a [source checkout](https://github.com/reefsight/dual-surface-ui) with
+Node.js 24 and npm. From the repository root, install dependencies once.
+
+```sh
+npm ci
+```
+
+### Run a scripted approval
+
+```sh
+npm run example:document-approval
+```
+
+This builds the SDK and runs a synthetic document through a WebMCP tool
+in JSDOM. The script checks identity and terms, then simulates a reviewer
+confirmation. Look for these fields in the terminal output.
+
+```json
+{
+  "documentStatus": "Approved",
+  "actionStatus": "succeeded",
+  "confirmations": 1,
+  "invokedTool": "documents.approve"
+}
+```
+
+No real document is signed. You don't need a model key, account or Rust.
+Keep the simulated confirmation confined to the fixture.
+
+## Registry installation after release
+
+The command below is for the planned npm release. Use the source checkout
+above to try this development version.
 
 ```bash
 npm install dual-surface-ui
 ```
 
-The package name was available when this prototype was created, but registry
-availability must be checked again immediately before publishing.
+## Integrate a checkout action
 
-## Basic usage
+This example assumes your application supplies the current user, order
+store, audit sink and submission handler.
 
 ```ts
 import { createAgentSurface } from "dual-surface-ui";
