@@ -20,6 +20,9 @@ an architectural change requires an ADR.
 Active work-item records live under `work-items/` and carry the traceability and
 evidence required by `AI_SDLC.md`.
 
+For a local example and the proposed path from a first snapshot to a safe
+action, see [Getting started with Dual Surface UI](work-items/first-use.md).
+
 Phase 3 is accepted. Its implementation began under the accepted
 design in
 [P3.1 MCP exporter](work-items/P3.1-mcp-exporter.md) and
