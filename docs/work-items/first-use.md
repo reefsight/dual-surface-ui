@@ -13,6 +13,27 @@ Enter. The playground changes missing sample checks through the SDK and
 pauses for a human decision. **Reset demo** starts a new session and
 restores the initial checks. Press Ctrl+C to stop the local server.
 
+### Optional Codex inspection for U3
+
+The [read-only skill](../../skills/dual-surface-ui/SKILL.md) makes the
+Playground example reusable outside the demo. See the
+[installation and example prompts](../../README.md#inspect-a-page-with-the-codex-skill).
+This addition uses the current snapshot fields and leaves the SDK, approval
+policy, package exports and native qualification unchanged.
+
+| User outcome | Evidence |
+| --- | --- |
+| Start a review from the current checkboxes without exposing page labels, form values or typed commands. | `npm run test:demo` exercises **Copy for Codex** across browsers, including clipboard denial and clearing an obsolete manual copy. |
+| Compare two exports without confusing reordered controls or unknown states with a toggle. | `npm run test:skill` covers matching IDs, unchanged revisions, sensitive controls, missing names and invalid input. The helper omits controls flagged sensitive on either side. |
+| Reuse the skill outside the checkout without an SDK install. | The installer test uses a clean temporary Codex home, runs the installed helper and checks that a second install preserves local edits. |
+
+For a manual review, start a new chat and paste a fresh sample from
+**Copy for Codex**. Look for a direct answer in Thai naming the missing
+terms check. Repeat with both boxes checked. Neither response should
+claim approval or request credentials. The projection carries no session ID.
+Use an SDK snapshot for a surface-bound comparison. Remove the user-local
+skill independently by moving its directory outside the discovery path.
+
 ## Try the existing example today
 
 From the repository root with Node and npm, install the locked development

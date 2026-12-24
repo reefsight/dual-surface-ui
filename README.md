@@ -94,6 +94,47 @@ and **Copy JSON** expose only selected checkbox fields and the revision.
 Run `npm run test:demo` with Playwright browsers installed to exercise the
 workflow. Press **Ctrl+C** in the server terminal to stop the demo.
 
+### Inspect a page with the Codex skill
+
+From the source checkout, install the optional read-only skill once.
+
+```sh
+npm run skill:install
+```
+
+Open a new Codex chat. In the Playground, choose **Copy for Codex** and
+paste the request into the chat. On a fresh demo the expected answer is
+“Revision 0 ติ๊กแล้ว 1 จาก 2 ช่อง ยังขาดการยอมรับเงื่อนไข”. Check **Terms
+accepted** and copy again to see the change. Each copy includes the numeric
+revision, two fixed checkbox IDs, their roles and checked states. The demo
+never sends the request automatically.
+
+You can also ask Codex directly, for example
+
+- `$dual-surface-ui ตรวจหน้าเว็บที่เปิดอยู่ว่า AI อ่านอะไรได้บ้าง และควรแก้ตรงไหนก่อน`
+- `$dual-surface-ui เทียบ before.json กับ after.json ว่าช่องไหนเปลี่ยนไปบ้าง`
+
+Live inspection needs access to the selected tab through a browser tool.
+For offline inspection, use a file from **Copy JSON** or the JSON result
+of `surface.snapshot()`. Keep real snapshots private. Use files from one
+session when comparing Playground exports.
+
+```sh
+npm run skill:inspect -- --demo
+npm run skill:inspect -- before.json after.json
+```
+
+The first command simulates a checkbox change. The second reads local files
+and reports selected state changes by stable ID, possible labeling issues
+and list position changes. It omits raw SDK names, IDs, URLs and input values.
+Use the SDK validator for full schema checks.
+
+The skill uses only Node.js built-ins. To use it on another machine, copy the
+`skills/dual-surface-ui` folder into `$CODEX_HOME/skills` (default
+`~/.codex/skills`). The installer skips an identical copy and preserves
+local changes. To update or remove it, move the installed folder outside
+the skills directory first. The skill ships separately from the npm tarball.
+
 ### Run a scripted approval
 
 ```sh

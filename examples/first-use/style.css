@@ -147,6 +147,16 @@ pre { white-space: pre-wrap; max-height: 206px; overflow: auto; color: #d6e2fb }
 .tools { margin-top: 16px; flex-wrap: wrap }
 .tools button { font-size: 13px; background: #1a1e2e }
 .tools button:hover { background: #292c40 }
+#codex { border-color: #665999; background: #302852; color: #e3deff }
+#codex:hover { background: #46396e; border-color: var(--violet) }
+#codex-guide { margin-top: 12px; font-size: 13px; color: var(--dim); line-height: 1.65 }
+#codex-guide code { color: var(--violet); white-space: nowrap }
+#codex-text {
+  display: block; width: 100%; margin-top: 8px; padding: 10px; resize: vertical;
+  border: 1px solid #665999; border-radius: 8px; background: var(--bg); color: var(--ink);
+  font: 13px/1.5 var(--mono);
+}
+#feedback:not(:empty) { margin-top: 8px }
 #feedback, #sdk-feedback { font-size: 13px; color: var(--aqua) }
 footer { justify-content: center; padding: 22px 0 28px; font-size: 13px }
 footer svg { width: 16px; color: #899bb0 }
@@ -160,6 +170,8 @@ dialog::backdrop { background: #01040ad4; backdrop-filter: blur(6px) }
 .guide-body .choices { margin: 16px 0 }
 #close { padding: 0 10px; font-size: 22px }
 @media (max-width: 980px) {
+  .tools { gap: 6px }
+  .tools button { padding: 7px 8px; font-size: 12px }
   .views { gap: 24px }
   .bar, .paper, .inspector { padding: 16px }
   .file { gap: 9px; flex-wrap: wrap }

@@ -106,8 +106,11 @@
           <div class="tools">
             <button id="mode" type="button" aria-pressed="false">View JSON</button>
             <button id="copy" type="button">Copy JSON</button>
-            <span id="feedback" role="status"></span>
+            <button id="codex" type="button" aria-describedby="codex-guide">Copy for Codex</button>
           </div>
+          <p id="codex-guide" lang="th">ครั้งแรกให้รัน <code>npm run skill:install</code> ใน repo แล้ววางคำขอใน Codex เพื่อตรวจตัวอย่างนี้แบบอ่านอย่างเดียว</p>
+          <div id="feedback" role="status"></div>
+          <textarea id="codex-text" readonly hidden rows="5" aria-label="Sample request for Codex"></textarea>
         </div>
       </section>
     </div>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dual Surface UI"
+  short_description: "Inspect agent-visible controls and compare UI snapshots"
+  default_prompt: "ใช้ $dual-surface-ui ตรวจว่าหน้านี้มีอะไรที่ AI อ่านได้ ยังขาดอะไร และควรแก้ตรงไหนก่อน"

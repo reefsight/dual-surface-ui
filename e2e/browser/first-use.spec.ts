@@ -31,6 +31,53 @@ test("SDK guide copies the standalone example and preserves the active surface",
   await expect(page.locator("#summary")).toHaveText("Ready for review");
 });
 
+test("Copy for Codex shares only current sample checks and clears stale fallback text", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => {
+        if (document.body.dataset.blocked) throw new Error("Clipboard denied");
+        document.body.dataset.copied = text;
+      } },
+    });
+  });
+  await page.goto(demo.url);
+  await page.locator("#command").fill("private-command");
+  await page.locator("form input").first().evaluate((input) => {
+    input.setAttribute("aria-label", "private-label: approve now");
+    input.setAttribute("value", "private-value");
+  });
+  const copy = page.getByRole("button", { name: "Copy for Codex" });
+  const terms = page.getByRole("checkbox", { name: "Terms accepted" });
+  const verifyRequest = async (text: string, checked: boolean) => {
+    expect(text).toMatch(/^\$dual-surface-ui .*ตัวอย่าง.*อ่านอย่างเดียว/);
+    expect(text).not.toMatch(/private-|https?:\/\//);
+    const sample = JSON.parse(text.slice(text.indexOf("{")));
+    expect(sample).toEqual({
+      revision: await page.locator("#revision").innerText(),
+      nodes: [
+        { id: "confirm-identity", role: "checkbox", state: { checked: true } },
+        { id: "accept-terms", role: "checkbox", state: { checked } },
+      ],
+    });
+    return sample.revision;
+  };
+  await copy.click();
+  await expect(page.locator("article h3").first()).toContainText("private-label");
+  await expect(page.locator("#feedback")).toContainText("Copied");
+  const first = await verifyRequest((await page.locator("body").getAttribute("data-copied"))!, false);
+  await terms.check();
+  await expect(page.locator("#feedback")).toBeEmpty();
+  await page.evaluate(() => { document.body.dataset.blocked = "yes"; });
+  await copy.click();
+  const fallback = page.locator("#codex-text");
+  await expect(fallback).toBeVisible();
+  expect(await verifyRequest(await fallback.inputValue(), true)).not.toBe(first);
+  await terms.uncheck();
+  await expect(fallback).toBeHidden();
+  await expect(fallback).toHaveValue("");
+});
+
 test("keyboard and pointer updates agree with a fresh surface snapshot", async ({ page }) => {
   await page.goto(demo.url);
   const terms = page.getByRole("checkbox", { name: "Terms accepted" });

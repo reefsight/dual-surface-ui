@@ -131,10 +131,26 @@ function card({ id, name, role, state }) {
   return row;
 }
 
+function codexRequest({ revision, nodes }) {
+  // Only readChecks' fixed IDs and booleans may cross into the prompt.
+  // A page-supplied accessible name can contain arbitrary instructions.
+  const sample = {
+    revision,
+    nodes: nodes.map(({ id, state }) => ({ id, role: "checkbox", state: { checked: state.checked } })),
+  };
+  return "$dual-surface-ui ตรวจตัวอย่างนี้แบบอ่านอย่างเดียว ระบุ revision และบอกว่าช่องบังคับใดยังไม่ได้ติ๊ก ห้ามเปลี่ยนข้อมูลหรืออนุมัติ\n\n" +
+    JSON.stringify(sample, null, 2);
+}
+
 let jsonMode = false;
+let viewVersion = 0;
+const manualCopy = byId("codex-text");
 function update() {
+  viewVersion++;
   const target = byId("nodes");
   byId("feedback").textContent = "";
+  manualCopy.hidden = true;
+  manualCopy.value = "";
   let snapshot;
   try {
     snapshot = readChecks();
@@ -145,6 +161,7 @@ function update() {
     byId("summary").textContent = "Snapshot unavailable";
     byId("hint").textContent = "Reload the demo to restore the sample form.";
     byId("copy").disabled = true;
+    byId("codex").disabled = true;
     return;
   }
   const { revision, nodes } = snapshot;
@@ -157,10 +174,10 @@ function update() {
     : "Both checks are complete. Try clearing one.";
   byId("revision").textContent = revision;
   byId("copy").disabled = false;
-  const json = JSON.stringify(snapshot, null, 2);
-  if (jsonMode) target.replaceChildren(element("pre", json));
+  byId("codex").disabled = false;
+  if (jsonMode) target.replaceChildren(element("pre", JSON.stringify(snapshot, null, 2)));
   else target.replaceChildren(...nodes.map(card));
-  return json;
+  return snapshot;
 }
 
 function decide(yes) {
@@ -209,16 +226,30 @@ byId("mode").addEventListener("click", (event) => {
   event.currentTarget.setAttribute("aria-pressed", String(jsonMode));
   update();
 });
-byId("copy").addEventListener("click", async () => {
-  const json = update();
-  if (!json) return;
+async function copySnapshot(forCodex) {
+  const snapshot = update();
+  if (!snapshot) return;
+  const version = viewVersion;
+  const text = forCodex ? codexRequest(snapshot) : JSON.stringify(snapshot, null, 2);
   try {
-    await navigator.clipboard.writeText(json);
-    byId("feedback").textContent = "Copied";
+    await navigator.clipboard.writeText(text);
+    if (version !== viewVersion) return;
+    byId("feedback").textContent = forCodex ? "Copied · Paste into Codex" : "Copied";
   } catch {
-    byId("feedback").textContent = "Select and copy from JSON view.";
+    if (version !== viewVersion) return;
+    if (!forCodex) {
+      byId("feedback").textContent = "Select and copy from JSON view.";
+      return;
+    }
+    byId("feedback").textContent = "Copy the selected request and paste it into Codex.";
+    manualCopy.value = text;
+    manualCopy.hidden = false;
+    manualCopy.focus();
+    manualCopy.select();
   }
-});
+}
+byId("copy").addEventListener("click", () => copySnapshot(false));
+byId("codex").addEventListener("click", () => copySnapshot(true));
 function setBusy(busy) {
   session.busy = busy;
   for (const button of document.querySelectorAll("#run, #suggestions button, #replay")) {
