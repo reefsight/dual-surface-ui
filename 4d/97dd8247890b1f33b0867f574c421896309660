@@ -1,0 +1,54 @@
+examples/first-use/style.css
+  s_142b4d269ec35e::t_2cdb450a4b13d8 150-159,173-174
+examples/first-use/index.html
+  s_142b4d269ec35e::t_b71684430f8e2c 109,111-113
+scripts/install-dual-surface-skill.mjs
+  s_142b4d269ec35e::t_82fc8d17d4d3b5 1-48
+examples/first-use/demo.js
+  s_142b4d269ec35e::t_28b1ceabbaa284 134-144,146-147,149,152-153,164,177-178,180,229-233,235-237,239-248,250-252
+e2e/browser/first-use.spec.ts
+  s_142b4d269ec35e::t_0b4c5157dbdfb1 46,48
+  s_142b4d269ec35e::t_00635513dd4751 34-45,47,49-80
+skills/dual-surface-ui/SKILL.md
+  s_142b4d269ec35e::t_3567417b40b262 1-16,19-26
+  s_142b4d269ec35e::t_6daedbc58275fa 17-18,27-28
+README.md
+  s_142b4d269ec35e::t_1dc27691401b76 97-131,133-137
+  s_142b4d269ec35e::t_aa9bd8ea56de97 132
+docs/work-items/first-use.md
+  s_142b4d269ec35e::t_1dc27691401b76 16-36
+package.json
+  s_142b4d269ec35e::t_1ec3c3d15b17ca 96-98
+skills/dual-surface-ui/scripts/inspect.mjs
+  s_142b4d269ec35e::t_6daedbc58275fa 121-124,126,132-134
+  s_142b4d269ec35e::t_46626f6d3133e5 1-120,125,127-131,135-174
+scripts/dual-surface-skill.test.mjs
+  s_142b4d269ec35e::t_6a611e49a37cac 1-54,56-67,73-137
+  s_142b4d269ec35e::t_6daedbc58275fa 55,68-72
+skills/dual-surface-ui/agents/openai.yaml
+  s_f9d47192520215::t_8a01b7873b41d1 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4d97dd8247890b1f33b0867f574c421896309660",
+  "prompts": {},
+  "sessions": {
+    "s_142b4d269ec35e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0a3d6-eeb8-7660-970f-e1aed8da41c5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "PHICHAYUT KOTSUNO <PHICHAYUT.KOT@AXONSTECH.COM>"
+    },
+    "s_f9d47192520215": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ba0-0e6b-79f0-b180-501a78254b21",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "PHICHAYUT KOTSUNO <PHICHAYUT.KOT@AXONSTECH.COM>"
+    }
+  }
+}
